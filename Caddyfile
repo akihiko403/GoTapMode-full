@@ -1,0 +1,19 @@
+{
+	auto_https off
+}
+
+# HTTPS reverse proxy for backend
+192.168.50.56:8443 {
+	# Use the certificates you created in the certs/ directory
+	tls ./certs/192.168.50.56.pem ./certs/192.168.50.56-key.pem
+
+	# Forward to Laravel dev server running on HTTP
+	reverse_proxy 127.0.0.1:8000
+
+	# Allow CORS for public storage so frontend can fetch images for vCard embedding
+	@storage path /storage/*
+	header @storage Access-Control-Allow-Origin "*"
+	header @storage Access-Control-Allow-Methods "GET, OPTIONS"
+	header @storage Access-Control-Allow-Headers "*"
+	header @storage Access-Control-Expose-Headers "*"
+}
